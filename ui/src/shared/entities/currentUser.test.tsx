@@ -74,10 +74,11 @@ describe('useLogout', () => {
     });
   });
 
-  it('posts a JSON content type with no Accept header and no CSRF token', async () => {
+  it('posts a JSON content type with no Accept header of its own and no CSRF token', async () => {
     const scope = nock(BASE_URL, {
-      badheaders: ['accept', 'x-csrf-token'],
-      reqheaders: { 'content-type': 'application/json' },
+      badheaders: ['x-csrf-token'],
+      // `*/*` is what fetch itself sends when the caller sets no Accept.
+      reqheaders: { accept: '*/*', 'content-type': 'application/json' },
     })
       .post('/logout', {})
       .reply(200);
