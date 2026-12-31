@@ -73,6 +73,7 @@ resilience4j-circuitbreaker = { module = "io.github.resilience4j:resilience4j-ci
 resilience4j-ratelimiter = { module = "io.github.resilience4j:resilience4j-ratelimiter" }
 resilience4j-retry = { module = "io.github.resilience4j:resilience4j-retry" }
 rest-assured = { module = "io.rest-assured:rest-assured", version.ref = "restAssured" }
+rest-assured-json-path-gpath = { module = "io.rest-assured:json-path-gpath", version.ref = "restAssured" }
 slf4j-api = { module = "org.slf4j:slf4j-api" }
 snakeyaml = { module = "org.yaml:snakeyaml" }
 spotbugs-gradle-plugin = { module = "com.github.spotbugs.snom:spotbugs-gradle-plugin", version.ref = "spotbugsGradlePlugin" }

@@ -8,6 +8,7 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 
     testImplementation(libs.rest.assured)
+    testImplementation(libs.rest.assured.json.path.gpath)
     testImplementation(libs.assertj.core)
     testImplementation(libs.postgresql)
 
