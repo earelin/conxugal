@@ -79,10 +79,9 @@ function heldImport(body: ImportOutcome) {
   const answered = new Promise<void>((resolve) => {
     release = resolve;
   });
-  postImport().reply(200, (_uri, _requestBody, respond) => {
-    void answered.then(() => {
-      respond(null, body);
-    });
+  postImport().reply(200, async () => {
+    await answered;
+    return body;
   });
   // Safe to hand out directly: a Promise executor runs synchronously, so the
   // binding is the resolver rather than the placeholder by the time we return.

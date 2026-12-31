@@ -141,10 +141,9 @@ function held(scope: nock.Interceptor, body: nock.ReplyBody) {
   const answered = new Promise<void>((resolve) => {
     release = resolve;
   });
-  scope.reply(200, (_uri, _requestBody, respond) => {
-    void answered.then(() => {
-      respond(null, body);
-    });
+  scope.reply(200, async () => {
+    await answered;
+    return body;
   });
   // Safe to hand out directly: a Promise executor runs synchronously, so the
   // binding is the resolver rather than the placeholder by the time we return.
