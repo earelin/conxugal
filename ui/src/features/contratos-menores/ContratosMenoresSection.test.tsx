@@ -38,6 +38,12 @@ function notUpdatedStatement() {
   return screen.queryByText(copy.notUpdatedBody);
 }
 
+// Read from the inline style, not the computed one: no Mantine stylesheet defines
+// the colour tokens here, so a `var()` pointing at one computes to nothing.
+function alertColor(statement: HTMLElement | null) {
+  return statement?.style.getPropertyValue('--alert-color');
+}
+
 describe('the contratos menores section', () => {
   beforeEach(() => {
     nock.disableNetConnect();
@@ -234,11 +240,13 @@ describe('the contratos menores section', () => {
     it('states that the Órgano is no longer updated, inertly rather than as an error', () => {
       renderSection(summary({ updating: false }));
 
-      const statement = screen.getByText(copy.notUpdatedTitle).closest('[role="status"]');
+      const statement = screen
+        .getByText(copy.notUpdatedTitle)
+        .closest<HTMLElement>('[role="status"]');
       // Grey and polite: this is the reading a disabled account gets, not a
       // failure, so it neither shows red nor interrupts a screen reader.
       expect(statement).toHaveAttribute('data-variant', 'light');
-      expect(statement).toHaveStyle({ '--alert-color': 'var(--mantine-color-gray-light-color)' });
+      expect(alertColor(statement)).toBe('var(--mantine-color-gray-light-color)');
       expect(notUpdatedStatement()).toBeInTheDocument();
       expect(partialStatement()).not.toBeInTheDocument();
     });
@@ -265,15 +273,17 @@ describe('the contratos menores section', () => {
     it('distinguishes the two, so neither is read as the other', () => {
       renderSection(summary({ partial: true, updating: false }));
 
-      const partial = screen.getByText(copy.partialTitle).closest('[role="status"]');
-      const notUpdated = screen.getByText(copy.notUpdatedTitle).closest('[role="status"]');
+      const partial = screen.getByText(copy.partialTitle).closest<HTMLElement>('[role="status"]');
+      const notUpdated = screen
+        .getByText(copy.notUpdatedTitle)
+        .closest<HTMLElement>('[role="status"]');
       expect(partial).not.toBe(notUpdated);
       // Each is a region of its own with its own name and body, so the two stay
       // distinguishable where colour says nothing.
       expect(partial).toHaveAccessibleName(copy.partialTitle);
       expect(notUpdated).toHaveAccessibleName(copy.notUpdatedTitle);
-      expect(partial).toHaveStyle({ '--alert-color': 'var(--mantine-color-indigo-light-color)' });
-      expect(notUpdated).toHaveStyle({ '--alert-color': 'var(--mantine-color-gray-light-color)' });
+      expect(alertColor(partial)).toBe('var(--mantine-color-indigo-light-color)');
+      expect(alertColor(notUpdated)).toBe('var(--mantine-color-gray-light-color)');
     });
 
     it('says neither when the Órgano is complete and still being refreshed', async () => {
